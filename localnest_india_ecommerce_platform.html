@@ -1,0 +1,738 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#FAFAF7;--surface:#FFFFFF;--surface2:#F5F4EF;--border:#E2E0D8;--border2:#C9C6BB;
+--text:#1C1C1A;--text2:#4A4845;--text3:#8A8680;
+--saffron:#D4620A;--saffron-light:#FFF3EB;--saffron-mid:#F59240;
+--green:#1A6B3A;--green-light:#EAF4EE;
+--blue:#1A4F8A;--blue-light:#EAF0FA;
+--red:#B02020;--red-light:#FAEAEA;
+--amber:#9A6200;--amber-light:#FFF8E0;
+--radius:10px;--radius-lg:14px;--radius-sm:6px;
+--shadow:0 1px 4px rgba(0,0,0,0.07);
+--shadow-lg:0 4px 16px rgba(0,0,0,0.10);
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:600px}
+.app-shell{display:flex;flex-direction:column;min-height:100vh}
+
+/* NAV */
+.top-nav{background:var(--surface);border-bottom:1.5px solid var(--border);padding:0 16px;display:flex;align-items:center;gap:0;height:52px;position:sticky;top:0;z-index:100}
+.brand{font-size:18px;font-weight:800;color:var(--saffron);letter-spacing:-0.5px;margin-right:20px;display:flex;align-items:center;gap:6px}
+.brand-dot{width:8px;height:8px;background:var(--saffron);border-radius:50%;margin-top:1px}
+.nav-tabs{display:flex;gap:2px;flex:1}
+.nav-tab{padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:all .15s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tab.active{background:var(--saffron-light);color:var(--saffron)}
+.nav-tab:hover:not(.active){background:var(--surface2);color:var(--text2)}
+.tab-icon{width:16px;height:16px;flex-shrink:0}
+
+/* PANELS */
+.panel{display:none;padding:16px;max-width:900px;margin:0 auto;width:100%}
+.panel.active{display:block}
+
+/* SECTION HEADERS */
+.section-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-0.3px}
+.section-sub{font-size:13px;color:var(--text3);margin-bottom:16px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card-title-icon{width:20px;height:20px;flex-shrink:0}
+
+/* FORM ELEMENTS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.form-full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.04em}
+.field input,.field select,.field textarea{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;font-family:'Nunito',sans-serif;color:var(--text);outline:none;transition:border-color .15s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--saffron);background:var(--surface)}
+.field textarea{resize:vertical;min-height:72px}
+.rupee-wrap{position:relative}
+.rupee-wrap input{padding-left:22px}
+.rupee-sym{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text3);font-weight:700;pointer-events:none}
+
+/* UPLOAD BOX */
+.upload-box{border:2px dashed var(--border2);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all .15s;background:var(--surface2);position:relative}
+.upload-box:hover{border-color:var(--saffron);background:var(--saffron-light)}
+.upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{margin:0 auto 6px;width:28px;height:28px;color:var(--text3)}
+.upload-label{font-size:12px;color:var(--text3);font-weight:600}
+.upload-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.upload-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:0}
+.preview-item{width:52px;height:52px;border-radius:var(--radius-sm);object-fit:cover;border:1.5px solid var(--border)}
+.preview-item-video{width:52px;height:52px;border-radius:var(--radius-sm);background:var(--text);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;border:1.5px solid var(--border);object-fit:cover}
+
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:800;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif}
+.btn-primary{background:var(--saffron);color:#fff}
+.btn-primary:hover{background:#B85208}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#145030}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--text2)}
+.btn-outline:hover{border-color:var(--saffron);color:var(--saffron);background:var(--saffron-light)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid #e8b0b0}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--radius-sm);font-size:11px;font-weight:800;letter-spacing:0.02em}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-blue{background:var(--blue-light);color:var(--blue)}
+.badge-saffron{background:var(--saffron-light);color:var(--saffron)}
+
+/* LISTING CARDS (buyer) */
+.seller-listing{display:grid;grid-template-columns:72px 1fr;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px;box-shadow:var(--shadow);transition:box-shadow .15s}
+.seller-listing:hover{box-shadow:var(--shadow-lg)}
+.seller-avatar{width:72px;height:72px;border-radius:var(--radius);object-fit:cover;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--saffron);border:1.5px solid var(--border);overflow:hidden;flex-shrink:0}
+.seller-name{font-size:15px;font-weight:800;color:var(--text);margin-bottom:2px}
+.seller-meta{font-size:12px;color:var(--text3);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px}
+.seller-meta-item{display:flex;align-items:center;gap:3px}
+.products-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.product-thumb{flex-shrink:0;width:70px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:transform .15s}
+.product-thumb:hover{transform:scale(1.04)}
+.product-thumb img{width:70px;height:60px;object-fit:cover;display:block;background:var(--surface2)}
+.product-thumb-info{padding:4px 5px}
+.product-thumb-name{font-size:10px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-thumb-price{font-size:10px;font-weight:800;color:var(--saffron)}
+
+/* DELIVERY CARDS */
+.delivery-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.delivery-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.delivery-id{font-size:13px;font-weight:800;color:var(--saffron)}
+.delivery-route{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px;color:var(--text2)}
+.route-arrow{color:var(--saffron);font-weight:900}
+.delivery-info-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.delivery-info-item{background:var(--surface2);border-radius:var(--radius-sm);padding:8px 10px}
+.delivery-info-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em}
+.delivery-info-value{font-size:13px;font-weight:800;color:var(--text);margin-top:2px}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty-state-icon{font-size:40px;margin-bottom:12px}
+.empty-state-text{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:4px}
+.empty-state-sub{font-size:12px}
+
+/* STATUS STEPS */
+.status-steps{display:flex;align-items:center;gap:0;margin:10px 0;overflow:hidden;border-radius:var(--radius-sm);border:1px solid var(--border)}
+.step{flex:1;text-align:center;padding:7px 4px;font-size:10px;font-weight:800;background:var(--surface2);color:var(--text3);cursor:pointer;transition:all .15s;border-right:1px solid var(--border)}
+.step:last-child{border-right:none}
+.step.done{background:var(--green-light);color:var(--green)}
+.step.active-step{background:var(--saffron);color:#fff}
+
+/* PRODUCT MODAL-LIKE EXPAND */
+.product-detail{background:var(--surface);border:1px solid var(--saffron);border-radius:var(--radius-lg);padding:14px;margin:0 0 14px;box-shadow:var(--shadow-lg);display:none}
+.product-detail.open{display:block}
+.detail-media{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.detail-img{height:120px;width:auto;max-width:160px;border-radius:var(--radius-sm);object-fit:cover;border:1px solid var(--border)}
+.detail-video{height:120px;width:160px;border-radius:var(--radius-sm);object-fit:cover;border:1px solid var(--border);background:var(--text)}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:12px 0}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px}
+.stat-value{font-size:20px;font-weight:900;letter-spacing:-0.5px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{background:var(--text);color:#fff;padding:10px 14px;border-radius:var(--radius);font-size:13px;font-weight:700;box-shadow:var(--shadow-lg);animation:toastIn .25s ease,toastOut .25s ease 2.5s forwards;pointer-events:none;max-width:260px}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(10px)}}
+
+@media(max-width:600px){
+.form-grid,.form-grid-3{grid-template-columns:1fr}
+.form-full{grid-column:1}
+.seller-listing{grid-template-columns:1fr}
+.seller-avatar{display:none}
+.stats-row{grid-template-columns:1fr 1fr}
+.delivery-info-row{grid-template-columns:1fr}
+.nav-tab span{display:none}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<div class="app-shell">
+<nav class="top-nav">
+  <div class="brand"><div class="brand-dot"></div>GraamMart</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('seller')" id="tab-seller">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Seller Dashboard</span>
+    </button>
+    <button class="nav-tab" onclick="showPanel('buyer')" id="tab-buyer">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61H19a2 2 0 001.99-1.77l1-9.23H6"/></svg>
+      <span>Buyer Marketplace</span>
+    </button>
+    <button class="nav-tab" onclick="showPanel('delivery')" id="tab-delivery">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span>Delivery Partner</span>
+    </button>
+  </div>
+</nav>
+
+<!-- =================== SELLER PANEL =================== -->
+<div class="panel active" id="panel-seller">
+  <div class="section-title">Seller Dashboard</div>
+  <div class="section-sub">Register your shop and list your products — no data pre-entered</div>
+
+  <div class="stats-row" id="seller-stats">
+    <div class="stat-card"><div class="stat-label">Products Listed</div><div class="stat-value" id="stat-products" style="color:var(--saffron)">0</div></div>
+    <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="stat-orders" style="color:var(--green)">0</div></div>
+    <div class="stat-card"><div class="stat-label">Revenue (₹)</div><div class="stat-value" id="stat-revenue" style="color:var(--blue)">0</div></div>
+  </div>
+
+  <!-- SHOP REGISTRATION -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Shop Registration
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Shop Name *</label><input type="text" id="s-name" placeholder="e.g. Priya Masala Store"></div>
+      <div class="field"><label>Owner Name *</label><input type="text" id="s-owner" placeholder="e.g. Priya Devi"></div>
+      <div class="field"><label>Mobile Number *</label><input type="tel" id="s-mobile" placeholder="9876543210" maxlength="10"></div>
+      <div class="field"><label>WhatsApp Number</label><input type="tel" id="s-whatsapp" placeholder="9876543210" maxlength="10"></div>
+      <div class="field"><label>Shop Category *</label>
+        <select id="s-category">
+          <option value="">Select category…</option>
+          <option>Kirana & Groceries</option><option>Vegetables & Fruits</option><option>Dairy & Eggs</option>
+          <option>Clothing & Textiles</option><option>Electronics & Mobile</option><option>Medicines & Health</option>
+          <option>Home & Utensils</option><option>Sweets & Bakery</option><option>Handicrafts & Handloom</option>
+          <option>Seeds & Fertilizers</option><option>Stationery</option><option>Books</option><option>Jewellery</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>City / Town *</label>
+        <select id="s-city">
+          <option value="">Select city…</option>
+          <option>Coimbatore</option><option>Chennai</option><option>Madurai</option><option>Trichy</option><option>Salem</option>
+          <option>Tirunelveli</option><option>Erode</option><option>Vellore</option><option>Thanjavur</option><option>Dindigul</option>
+          <option>Mumbai</option><option>Pune</option><option>Nagpur</option><option>Nashik</option>
+          <option>Delhi</option><option>Noida</option><option>Gurgaon</option><option>Faridabad</option>
+          <option>Bangalore</option><option>Mysore</option><option>Mangalore</option><option>Hubli</option>
+          <option>Hyderabad</option><option>Warangal</option><option>Vijayawada</option><option>Visakhapatnam</option>
+          <option>Kolkata</option><option>Durgapur</option><option>Siliguri</option>
+          <option>Jaipur</option><option>Jodhpur</option><option>Udaipur</option><option>Kota</option>
+          <option>Ahmedabad</option><option>Surat</option><option>Vadodara</option><option>Rajkot</option>
+          <option>Lucknow</option><option>Kanpur</option><option>Agra</option><option>Varanasi</option>
+          <option>Indore</option><option>Bhopal</option><option>Jabalpur</option>
+          <option>Bhubaneswar</option><option>Cuttack</option><option>Patna</option><option>Guwahati</option>
+          <option>Kochi</option><option>Thiruvananthapuram</option><option>Kozhikode</option><option>Thrissur</option>
+          <option>Other (Small Town)</option>
+        </select>
+      </div>
+      <div class="field form-full"><label>Full Address *</label><textarea id="s-address" placeholder="Door No., Street, Area, Pincode"></textarea></div>
+      <div class="field form-full"><label>About Your Shop</label><textarea id="s-about" placeholder="What do you sell? Timings, special products, delivery info…"></textarea></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <div class="field"><label>Shop Photo / Logo</label>
+        <div class="upload-box" id="shop-logo-box">
+          <input type="file" id="shop-logo-file" accept="image/*" onchange="previewFiles(this,'shop-logo-preview','image')">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="upload-label">Click to upload shop photo</div>
+          <div class="upload-sub">PNG, JPG, WEBP • Max 5MB</div>
+          <div class="upload-preview" id="shop-logo-preview"></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="saveSeller()">➕ Register Shop</button></div>
+  </div>
+
+  <!-- ADD PRODUCT -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><line x1="12" y1="12" x2="12" y2="12"/><path d="M4 7V5a2 2 0 012-2h12a2 2 0 012 2v2"/></svg>
+      Add Product / Item
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Product Name *</label><input type="text" id="p-name" placeholder="e.g. Red Chilli Powder 500g"></div>
+      <div class="field"><label>Product Category</label>
+        <select id="p-cat">
+          <option value="">Select…</option>
+          <option>Spices & Masala</option><option>Rice & Grains</option><option>Pulses & Dal</option>
+          <option>Fresh Vegetables</option><option>Fresh Fruits</option><option>Dairy Products</option>
+          <option>Snacks & Namkeen</option><option>Sweets & Mithai</option><option>Pickles & Papad</option>
+          <option>Clothing</option><option>Electronics</option><option>Medicines</option>
+          <option>Utensils</option><option>Handloom / Crafts</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Price (₹) *</label>
+        <div class="rupee-wrap"><span class="rupee-sym">₹</span><input type="number" id="p-price" placeholder="0.00" min="0" step="0.5"></div>
+      </div>
+      <div class="field"><label>Unit / Quantity</label><input type="text" id="p-unit" placeholder="e.g. 500g, 1 kg, 1 piece, 1 dozen"></div>
+      <div class="field"><label>Stock Available</label><input type="number" id="p-stock" placeholder="e.g. 50" min="0"></div>
+      <div class="field"><label>Delivery Available?</label>
+        <select id="p-delivery">
+          <option>Yes — Home Delivery</option><option>No — Pickup Only</option><option>Both</option>
+        </select>
+      </div>
+      <div class="field form-full"><label>Product Description</label><textarea id="p-desc" placeholder="Ingredients, freshness, size, colour, brand, expiry, etc."></textarea></div>
+    </div>
+    <div class="form-grid" style="margin-top:10px">
+      <div class="field">
+        <label>Product Photos *</label>
+        <div class="upload-box">
+          <input type="file" id="p-photo-file" accept="image/*" multiple onchange="previewFiles(this,'p-photo-preview','image')">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <div class="upload-label">Upload product photos</div>
+          <div class="upload-sub">Multiple files allowed</div>
+          <div class="upload-preview" id="p-photo-preview"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Product Video (Optional)</label>
+        <div class="upload-box">
+          <input type="file" id="p-video-file" accept="video/*" multiple onchange="previewFiles(this,'p-video-preview','video')">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <div class="upload-label">Upload product video</div>
+          <div class="upload-sub">MP4, MOV • Max 50MB</div>
+          <div class="upload-preview" id="p-video-preview"></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-green" onclick="addProduct()">✔ Add Product to Shop</button></div>
+  </div>
+
+  <!-- MY PRODUCTS -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      My Listed Products
+    </div>
+    <div id="seller-products-list">
+      <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <div class="empty-state-text">No products added yet</div>
+        <div class="empty-state-sub">Fill the form above and click "Add Product"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== BUYER PANEL =================== -->
+<div class="panel" id="panel-buyer">
+  <div class="section-title">Buyer Marketplace</div>
+  <div class="section-sub">Browse local shops and their products near you</div>
+
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <div class="field" style="flex:1;min-width:140px">
+      <input type="text" id="b-search" placeholder="🔍  Search shop or product…" oninput="renderBuyer()" style="width:100%">
+    </div>
+    <div class="field" style="min-width:150px">
+      <select id="b-city-filter" onchange="renderBuyer()">
+        <option value="">All Cities</option>
+        <option>Coimbatore</option><option>Chennai</option><option>Madurai</option><option>Trichy</option><option>Salem</option>
+        <option>Tirunelveli</option><option>Erode</option><option>Vellore</option><option>Thanjavur</option><option>Dindigul</option>
+        <option>Mumbai</option><option>Pune</option><option>Nagpur</option><option>Nashik</option>
+        <option>Delhi</option><option>Noida</option><option>Gurgaon</option><option>Bangalore</option><option>Mysore</option>
+        <option>Hyderabad</option><option>Vijayawada</option><option>Visakhapatnam</option>
+        <option>Kolkata</option><option>Jaipur</option><option>Ahmedabad</option><option>Surat</option>
+        <option>Lucknow</option><option>Indore</option><option>Bhopal</option><option>Kochi</option>
+      </select>
+    </div>
+    <div class="field" style="min-width:150px">
+      <select id="b-cat-filter" onchange="renderBuyer()">
+        <option value="">All Categories</option>
+        <option>Kirana & Groceries</option><option>Vegetables & Fruits</option><option>Dairy & Eggs</option>
+        <option>Clothing & Textiles</option><option>Electronics & Mobile</option><option>Medicines & Health</option>
+        <option>Sweets & Bakery</option><option>Handicrafts & Handloom</option><option>Other</option>
+      </select>
+    </div>
+  </div>
+  <div id="buyer-listings">
+    <div class="empty-state">
+      <div class="empty-state-icon">🏪</div>
+      <div class="empty-state-text">No shops registered yet</div>
+      <div class="empty-state-sub">Go to Seller Dashboard → Register your shop first</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== DELIVERY PANEL =================== -->
+<div class="panel" id="panel-delivery">
+  <div class="section-title">Delivery Partner</div>
+  <div class="section-sub">Manage pickups and deliveries in your area</div>
+
+  <!-- DELIVERY PERSON PROFILE -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      My Delivery Profile
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Your Name *</label><input type="text" id="d-name" placeholder="e.g. Rajan Kumar"></div>
+      <div class="field"><label>Mobile Number *</label><input type="tel" id="d-mobile" placeholder="9876543210" maxlength="10"></div>
+      <div class="field"><label>Vehicle Type</label>
+        <select id="d-vehicle">
+          <option>Bicycle</option><option>Two-Wheeler (Bike)</option><option>Auto-Rickshaw</option><option>Mini Van</option><option>Tempo / Small Truck</option>
+        </select>
+      </div>
+      <div class="field"><label>Service City *</label>
+        <select id="d-city">
+          <option value="">Select city…</option>
+          <option>Coimbatore</option><option>Chennai</option><option>Madurai</option><option>Trichy</option><option>Salem</option>
+          <option>Tirunelveli</option><option>Erode</option><option>Vellore</option><option>Bangalore</option><option>Mysore</option>
+          <option>Mumbai</option><option>Pune</option><option>Delhi</option><option>Hyderabad</option><option>Kolkata</option>
+          <option>Ahmedabad</option><option>Jaipur</option><option>Lucknow</option><option>Indore</option><option>Kochi</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Available Timings</label><input type="text" id="d-timing" placeholder="e.g. 9 AM – 6 PM"></div>
+      <div class="field"><label>Max Delivery Distance</label>
+        <select id="d-range">
+          <option>Within 2 km</option><option>Within 5 km</option><option>Within 10 km</option><option>Within 20 km</option><option>Across city</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="saveDeliveryProfile()">💾 Save Profile</button></div>
+  </div>
+
+  <!-- ADD NEW DELIVERY ORDER -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Receive New Order
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Order ID</label><input type="text" id="do-id" placeholder="e.g. ORD-2025-001"></div>
+      <div class="field"><label>Pickup From (Seller)</label><input type="text" id="do-seller" placeholder="Shop name or address"></div>
+      <div class="field form-full"><label>Pickup Address</label><input type="text" id="do-pickup" placeholder="Seller's full address"></div>
+      <div class="field"><label>Deliver To (Buyer Name)</label><input type="text" id="do-buyer" placeholder="Customer name"></div>
+      <div class="field"><label>Buyer Mobile</label><input type="tel" id="do-buyer-mobile" placeholder="9876543210" maxlength="10"></div>
+      <div class="field form-full"><label>Delivery Address</label><textarea id="do-address" placeholder="Full delivery address with pincode" style="min-height:56px"></textarea></div>
+      <div class="field"><label>Items (brief)</label><input type="text" id="do-items" placeholder="e.g. 2 kg Rice, 500g Dal"></div>
+      <div class="field"><label>Delivery Charge (₹)</label>
+        <div class="rupee-wrap"><span class="rupee-sym">₹</span><input type="number" id="do-charge" placeholder="0" min="0"></div>
+      </div>
+      <div class="field"><label>Order Amount (₹)</label>
+        <div class="rupee-wrap"><span class="rupee-sym">₹</span><input type="number" id="do-amount" placeholder="0" min="0"></div>
+      </div>
+      <div class="field"><label>Payment Collected?</label>
+        <select id="do-payment">
+          <option>COD — Collect on Delivery</option><option>Already Paid Online</option><option>UPI — Collect QR</option>
+        </select>
+      </div>
+      <div class="field"><label>Priority</label>
+        <select id="do-priority">
+          <option>Normal</option><option>Urgent</option><option>Scheduled</option>
+        </select>
+      </div>
+      <div class="field"><label>Notes</label><input type="text" id="do-notes" placeholder="Fragile, cold item, call before delivery…"></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="addDeliveryOrder()">📋 Add to My Orders</button></div>
+  </div>
+
+  <!-- ACTIVE DELIVERIES -->
+  <div class="card">
+    <div class="card-title">
+      <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Active Deliveries
+    </div>
+    <div id="delivery-orders-list">
+      <div class="empty-state">
+        <div class="empty-state-icon">🛵</div>
+        <div class="empty-state-text">No deliveries yet</div>
+        <div class="empty-state-sub">Add an order above to track it here</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+const STATUSES = ['Received','Picked Up','In Transit','Delivered'];
+let state = JSON.parse(localStorage.getItem('graammart') || '{"sellers":[],"products":[],"deliveries":[]}');
+function save(){localStorage.setItem('graammart',JSON.stringify(state))}
+
+function showPanel(p){
+  ['seller','buyer','delivery'].forEach(id=>{
+    document.getElementById('panel-'+id).classList.toggle('active',id===p);
+    document.getElementById('tab-'+id).classList.toggle('active',id===p);
+  });
+  if(p==='buyer')renderBuyer();
+  if(p==='delivery')renderDeliveries();
+}
+
+function toast(msg,ok=true){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast';
+  t.style.background=ok?'var(--green)':'var(--red)';
+  t.textContent=msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+function previewFiles(input,previewId,type){
+  const preview=document.getElementById(previewId);
+  preview.innerHTML='';
+  const files=Array.from(input.files);
+  files.forEach(file=>{
+    const url=URL.createObjectURL(file);
+    if(type==='image'){
+      const img=document.createElement('img');
+      img.src=url;img.className='preview-item';
+      preview.appendChild(img);
+    } else {
+      const vid=document.createElement('video');
+      vid.src=url;vid.className='preview-item';
+      vid.style='width:52px;height:52px;border-radius:6px;object-fit:cover;border:1.5px solid var(--border)';
+      preview.appendChild(vid);
+    }
+  });
+}
+
+function gv(id){return document.getElementById(id)?.value?.trim()||''}
+
+function saveSeller(){
+  const name=gv('s-name'),owner=gv('s-owner'),mobile=gv('s-mobile'),city=gv('s-city'),addr=gv('s-address'),cat=gv('s-category');
+  if(!name||!owner||!mobile||!city||!addr||!cat){toast('Please fill all required (*) fields',false);return;}
+  if(!/^\d{10}$/.test(mobile)){toast('Enter valid 10-digit mobile',false);return;}
+  const logoFile=document.getElementById('shop-logo-file').files[0];
+  const logoUrl=logoFile?URL.createObjectURL(logoFile):'';
+  const seller={id:'S'+Date.now(),name,owner,mobile,whatsapp:gv('s-whatsapp'),city,address:addr,category:cat,about:gv('s-about'),logoUrl,createdAt:new Date().toLocaleDateString('en-IN')};
+  state.sellers.push(seller);save();
+  toast('✅ Shop "'+name+'" registered successfully!');
+  updateSellerStats();
+  ['s-name','s-owner','s-mobile','s-whatsapp','s-address','s-about'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('s-category').value='';document.getElementById('s-city').value='';
+  document.getElementById('shop-logo-preview').innerHTML='';document.getElementById('shop-logo-file').value='';
+}
+
+function addProduct(){
+  const name=gv('p-name'),price=gv('p-price');
+  if(!name||!price){toast('Product name and price are required',false);return;}
+  if(state.sellers.length===0){toast('Register your shop first!',false);return;}
+  const sellerId=state.sellers[state.sellers.length-1].id;
+  const photoFile=document.getElementById('p-photo-file').files[0];
+  const videoFile=document.getElementById('p-video-file').files[0];
+  const photoUrl=photoFile?URL.createObjectURL(photoFile):'';
+  const videoUrl=videoFile?URL.createObjectURL(videoFile):'';
+  const allPhotoFiles=Array.from(document.getElementById('p-photo-file').files);
+  const photoUrls=allPhotoFiles.map(f=>URL.createObjectURL(f));
+  const product={id:'P'+Date.now(),sellerId,name,category:gv('p-cat'),price:parseFloat(price)||0,unit:gv('p-unit'),stock:gv('p-stock'),delivery:gv('p-delivery'),desc:gv('p-desc'),photoUrls,videoUrl,createdAt:new Date().toLocaleDateString('en-IN')};
+  state.products.push(product);save();
+  toast('✅ Product "'+name+'" added!');
+  updateSellerStats();renderSellerProducts();
+  ['p-name','p-price','p-unit','p-stock','p-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-cat').value='';document.getElementById('p-delivery').value='Yes — Home Delivery';
+  document.getElementById('p-photo-preview').innerHTML='';document.getElementById('p-video-preview').innerHTML='';
+  document.getElementById('p-photo-file').value='';document.getElementById('p-video-file').value='';
+}
+
+function updateSellerStats(){
+  document.getElementById('stat-products').textContent=state.products.length;
+  document.getElementById('stat-orders').textContent=state.deliveries.length;
+  const rev=state.deliveries.reduce((a,d)=>a+(d.amount||0),0);
+  document.getElementById('stat-revenue').textContent=rev.toLocaleString('en-IN');
+}
+
+function renderSellerProducts(){
+  const el=document.getElementById('seller-products-list');
+  if(!state.products.length){el.innerHTML='<div class="empty-state"><div class="empty-state-icon">📦</div><div class="empty-state-text">No products added yet</div><div class="empty-state-sub">Fill the form above and click "Add Product"</div></div>';return;}
+  el.innerHTML=state.products.slice().reverse().map(p=>{
+    const seller=state.sellers.find(s=>s.id===p.sellerId);
+    const imgs=p.photoUrls&&p.photoUrls.length?p.photoUrls.map(u=>`<img src="${u}" class="preview-item">`).join(''):'';
+    const vid=p.videoUrl?`<video src="${p.videoUrl}" style="width:52px;height:52px;border-radius:6px;border:1.5px solid var(--border)" muted></video>`:'';
+    return`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface2);border-radius:var(--radius-sm);margin-bottom:8px;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:120px">
+        <div style="font-weight:800;color:var(--text);font-size:13px">${p.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${p.category||''} • ${p.unit||''}</div>
+        <div style="font-size:13px;font-weight:900;color:var(--saffron);margin-top:2px">₹${p.price.toLocaleString('en-IN')}</div>
+        ${seller?`<div style="font-size:10px;color:var(--text3)">${seller.name} · ${seller.city}</div>`:''}
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${imgs}${vid}</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="badge ${p.stock>0?'badge-green':'badge-red'}">${p.stock>0?'Stock: '+p.stock:'Out of Stock'}</span>
+        <button class="btn btn-sm btn-danger" onclick="deleteProduct('${p.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteProduct(id){
+  state.products=state.products.filter(p=>p.id!==id);
+  save();updateSellerStats();renderSellerProducts();toast('Product removed');
+}
+
+function renderBuyer(){
+  const search=gv('b-search').toLowerCase();
+  const cityF=document.getElementById('b-city-filter').value;
+  const catF=document.getElementById('b-cat-filter').value;
+  const el=document.getElementById('buyer-listings');
+  let sellers=state.sellers;
+  if(cityF)sellers=sellers.filter(s=>s.city===cityF);
+  if(catF)sellers=sellers.filter(s=>s.category===catF);
+  if(search)sellers=sellers.filter(s=>s.name.toLowerCase().includes(search)||s.city.toLowerCase().includes(search)||(s.about||'').toLowerCase().includes(search));
+  if(!sellers.length){el.innerHTML='<div class="empty-state"><div class="empty-state-icon">🏪</div><div class="empty-state-text">No shops found</div><div class="empty-state-sub">Try different filters or go to Seller Dashboard to add shops</div></div>';return;}
+  el.innerHTML=sellers.slice().reverse().map(s=>{
+    const prods=state.products.filter(p=>p.sellerId===s.id);
+    const prodHTML=prods.length?`<div class="products-row">${prods.map(p=>{
+      const img=p.photoUrls&&p.photoUrls[0]?`<img src="${p.photoUrls[0]}" style="width:70px;height:60px;object-fit:cover;display:block" alt="${p.name}">`:`<div style="width:70px;height:60px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px;">🛍️</div>`;
+      return`<div class="product-thumb" onclick="toggleProductDetail('${p.id}')">
+        ${img}
+        <div class="product-thumb-info">
+          <div class="product-thumb-name" title="${p.name}">${p.name}</div>
+          <div class="product-thumb-price">₹${p.price.toLocaleString('en-IN')}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>`:'<div style="font-size:12px;color:var(--text3);padding:4px 0">No products listed yet</div>';
+    const avatarContent=s.logoUrl?`<img src="${s.logoUrl}" style="width:72px;height:72px;object-fit:cover" alt="${s.name}">`:`<div style="width:72px;height:72px;background:var(--saffron-light);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:var(--saffron)">${s.name[0]}</div>`;
+    const prodDetailHTML=prods.map(p=>{
+      const imgs=p.photoUrls&&p.photoUrls.length?p.photoUrls.map(u=>`<img src="${u}" class="detail-img" alt="${p.name}">`).join(''):'';
+      const vid=p.videoUrl?`<video src="${p.videoUrl}" class="detail-video" controls></video>`:'';
+      return`<div class="product-detail" id="pd-${p.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div>
+            <div style="font-size:15px;font-weight:900;color:var(--text)">${p.name}</div>
+            <div style="font-size:12px;color:var(--text3)">${p.category||''} ${p.unit?'· '+p.unit:''}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:18px;font-weight:900;color:var(--saffron)">₹${p.price.toLocaleString('en-IN')}</div>
+            <div style="font-size:11px" class="badge ${p.delivery&&p.delivery.includes('Home')?'badge-green':'badge-amber'}">${p.delivery||''}</div>
+          </div>
+        </div>
+        ${(imgs||vid)?`<div class="detail-media">${imgs}${vid}</div>`:''}
+        ${p.desc?`<div style="font-size:12px;color:var(--text2);line-height:1.5">${p.desc}</div>`:''}
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <a href="tel:${s.mobile}" class="btn btn-sm btn-green">📞 Call Seller</a>
+          ${s.whatsapp?`<a href="https://wa.me/91${s.whatsapp}?text=Hi, I'm interested in ${encodeURIComponent(p.name)}" target="_blank" class="btn btn-sm btn-outline">💬 WhatsApp</a>`:''}
+        </div>
+      </div>`;
+    }).join('');
+    return`<div class="seller-listing">
+      <div class="seller-avatar">${avatarContent}</div>
+      <div style="min-width:0">
+        <div class="seller-name">${s.name}</div>
+        <div class="seller-meta">
+          <span class="seller-meta-item">📍 ${s.city}</span>
+          <span class="seller-meta-item">🏷️ ${s.category}</span>
+          <span class="seller-meta-item">📞 ${s.mobile}</span>
+          ${s.createdAt?`<span class="seller-meta-item">📅 Since ${s.createdAt}</span>`:''}
+        </div>
+        ${s.about?`<div style="font-size:12px;color:var(--text2);margin-bottom:8px;line-height:1.4">${s.about}</div>`:''}
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">${prods.length} Products</div>
+        ${prodHTML}
+        ${prodDetailHTML}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleProductDetail(id){
+  const el=document.getElementById('pd-'+id);
+  if(el){el.classList.toggle('open');}
+}
+
+function saveDeliveryProfile(){
+  const name=gv('d-name'),mobile=gv('d-mobile'),city=gv('d-city');
+  if(!name||!mobile||!city){toast('Name, mobile and city are required',false);return;}
+  if(!/^\d{10}$/.test(mobile)){toast('Enter valid 10-digit mobile',false);return;}
+  state.deliveryProfile={name,mobile,vehicle:gv('d-vehicle'),city,timing:gv('d-timing'),range:gv('d-range')};
+  save();toast('✅ Profile saved!');
+}
+
+function addDeliveryOrder(){
+  const seller=gv('do-seller'),pickup=gv('do-pickup'),buyer=gv('do-buyer'),address=gv('do-address');
+  if(!seller||!pickup||!buyer||!address){toast('Seller, pickup address, buyer name and delivery address are required',false);return;}
+  const order={
+    id:gv('do-id')||'ORD-'+Date.now(),
+    seller,pickup,buyer,buyerMobile:gv('do-buyer-mobile'),address,
+    items:gv('do-items'),charge:parseFloat(gv('do-charge'))||0,
+    amount:parseFloat(gv('do-amount'))||0,
+    payment:gv('do-payment'),priority:gv('do-priority'),
+    notes:gv('do-notes'),status:0,
+    createdAt:new Date().toLocaleString('en-IN')
+  };
+  state.deliveries.push(order);save();
+  updateSellerStats();renderDeliveries();
+  toast('✅ Order added to your deliveries!');
+  ['do-id','do-seller','do-pickup','do-buyer','do-buyer-mobile','do-address','do-items','do-charge','do-amount','do-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('do-payment').value='COD — Collect on Delivery';
+  document.getElementById('do-priority').value='Normal';
+}
+
+function renderDeliveries(){
+  const el=document.getElementById('delivery-orders-list');
+  if(!state.deliveries.length){el.innerHTML='<div class="empty-state"><div class="empty-state-icon">🛵</div><div class="empty-state-text">No deliveries yet</div><div class="empty-state-sub">Add an order above to track it here</div></div>';return;}
+  el.innerHTML=state.deliveries.slice().reverse().map((d,ri)=>{
+    const idx=state.deliveries.length-1-ri;
+    const priorityBadge=d.priority==='Urgent'?'badge-red':d.priority==='Scheduled'?'badge-blue':'badge-amber';
+    const stepsHTML=STATUSES.map((s,i)=>`<div class="step ${i<d.status?'done':i===d.status?'active-step':''}" onclick="advanceStatus(${idx},${i})">${s}</div>`).join('');
+    return`<div class="delivery-card">
+      <div class="delivery-header">
+        <div>
+          <div class="delivery-id">${d.id}</div>
+          <div style="font-size:11px;color:var(--text3)">${d.createdAt}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="badge ${priorityBadge}">${d.priority}</span>
+          <span class="badge ${d.status===3?'badge-green':'badge-saffron'}">${STATUSES[d.status]}</span>
+        </div>
+      </div>
+      <div class="delivery-route">
+        <span>📦 ${d.seller}</span>
+        <span class="route-arrow">→</span>
+        <span>🏠 ${d.buyer}</span>
+      </div>
+      <div class="status-steps">${stepsHTML}</div>
+      <div class="delivery-info-row">
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Pickup From</div>
+          <div class="delivery-info-value" style="font-size:12px">${d.pickup}</div>
+        </div>
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Deliver To</div>
+          <div class="delivery-info-value" style="font-size:12px">${d.address}</div>
+        </div>
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Items</div>
+          <div class="delivery-info-value" style="font-size:12px">${d.items||'—'}</div>
+        </div>
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Payment</div>
+          <div class="delivery-info-value" style="font-size:12px">${d.payment}</div>
+        </div>
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Order Amount</div>
+          <div class="delivery-info-value" style="color:var(--green)">₹${d.amount.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="delivery-info-item">
+          <div class="delivery-info-label">Delivery Charge</div>
+          <div class="delivery-info-value" style="color:var(--saffron)">₹${d.charge.toLocaleString('en-IN')}</div>
+        </div>
+      </div>
+      ${d.notes?`<div style="margin-top:8px;font-size:12px;color:var(--text3);background:var(--amber-light);padding:6px 10px;border-radius:var(--radius-sm)">📝 ${d.notes}</div>`:''}
+      ${d.buyerMobile?`<div style="margin-top:8px"><a href="tel:${d.buyerMobile}" class="btn btn-sm btn-green">📞 Call Buyer: ${d.buyerMobile}</a></div>`:''}
+      <div style="margin-top:8px;text-align:right"><button class="btn btn-sm btn-danger" onclick="removeDelivery(${idx})">Remove</button></div>
+    </div>`;
+  }).join('');
+}
+
+function advanceStatus(idx,clicked){
+  if(state.deliveries[idx].status===clicked)state.deliveries[idx].status=Math.min(clicked+1,3);
+  else state.deliveries[idx].status=clicked;
+  save();renderDeliveries();updateSellerStats();
+  const s=STATUSES[state.deliveries[idx].status];
+  toast('Status → '+s);
+}
+
+function removeDelivery(idx){
+  state.deliveries.splice(idx,1);save();renderDeliveries();updateSellerStats();toast('Order removed');
+}
+
+updateSellerStats();renderSellerProducts();
+</script>
